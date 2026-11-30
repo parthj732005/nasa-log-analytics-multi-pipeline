@@ -21,8 +21,8 @@ same engine: a **web UI** (live terminal and metrics, results, history, comparis
 Requirements: Docker with Compose v2. Give Docker at least 4 GB of memory (6 GB or more for the MapReduce and Hive profiles).
 
 ```bash
-git clone <your-repository-url>
-cd <repository>
+git clone https://github.com/parthj732005/nasa-log-analytics-multi-pipeline.git
+cd nasa-log-analytics-multi-pipeline
 docker compose up -d --build          # MySQL + MongoDB + app (web UI, CLI, Apache Pig built in)
 docker compose run --rm app download-data    # fetches the two NASA log files into a Docker volume (about 36 MB)
 ```
@@ -80,7 +80,9 @@ Every backend is optional: the UI home page shows which ones are available, and 
 
 Do these in order; the home page turns each backend card green when its check passes (`python CLI/nasa_cli.py check` shows the same).
 
-1. **MySQL + MongoDB** running, values in `Engine/.env` (`MYSQL_*`, `MONGO_URI`). The schema is created on the first run.
+1. **MySQL + MongoDB** running, values in `Engine/.env` (`MYSQL_*`, `MONGO_URI`). The schema is created on the first run. If you start
+   them with `docker compose up -d mysql mongodb`, compose publishes MySQL on host port **3307** and MongoDB on **27017**, so set
+   `MYSQL_PORT=3307` in `Engine/.env` (the user `etl`, password `change-me` and database `nasa_etl` already match the defaults).
 2. **Data:** `python Engine/scripts/download_data.py` (or use the Quick test file in the UI).
 3. **MongoDB:** nothing more.
 4. **Pig:** either build the Docker image once (`Engine/backends/pig/README.md`, default `PIG_IMAGE=nasa-apache-pig:0.18.0`), or install Pig 0.18.0 + JDK 11 and set `PIG_LOCAL=1`.
@@ -156,22 +158,24 @@ With Docker instead, `docker compose --profile all up -d --build` does steps 1 t
 
 ## Validation
 
-All four backends were run on the official logs at batch size 50,000, stored in the same MySQL database and checked against the
-independent reference oracle (`Engine/scripts/compare_results.py`: totals, per-batch counts, Q1, Q2, Q3, error rate within 1e-9)
-and the established acceptance values (3,461,613 lines, 1 malformed, Q1 295 rows and sums 3,461,612 / 65,524,314,915, Q3 1,369 rows and
-21,247 error requests, Q2 rank 1 `/images/NASA-logosmall.gif` 208,798, rank 20 `/icons/blank.xbm` 28,852):
+Every backend was run on the complete official logs (3,461,613 lines) at three batch sizes, stored in the same MySQL database and
+checked against the independent reference oracle (`Engine/scripts/compare_results.py`: totals, per-batch counts, Q1, Q2, Q3, error
+rate within 1e-9) and the established acceptance values (1 malformed line, Q1 295 rows and sums 3,461,612 / 65,524,314,915, Q3 1,369
+rows and 21,247 error requests, Q2 rank 1 `/images/NASA-logosmall.gif` 208,798, rank 20 `/icons/blank.xbm` 28,852). All 12 runs
+and the four fixture runs pass. Total runtime in seconds (one run per cell):
 
-| Backend | Runtime | Load | Parse | Q1 | Q2 | Q3 | Oracle | Acceptance values |
-|---|---|---|---|---|---|---|---|---|
-| MongoDB | 335.7 s | 44.6 s | 174.6 s | 5.8 s | 87.3 s | 23.2 s | PASS | all match |
-| Hadoop MapReduce | 327.6 s | 55.5 s | 63.0 s | 61.0 s | 91.3 s | 56.6 s | PASS | all match |
-| Apache Pig | 391.1 s | 11.9 s | 243.8 s | 26.3 s | 66.3 s | 42.4 s | PASS | all match |
-| Apache Hive | 452.9 s | 209.1 s | 204.9 s | 4.3 s | 30.2 s | 4.0 s | PASS | all match |
+| Backend | B = 10,000 (347 batches) | B = 50,000 (70 batches) | B = 250,000 (14 batches) |
+|---|---|---|---|
+| MongoDB | 309.9 | 423.2 | 345.6 |
+| Hadoop MapReduce | 256.8 | 329.1 | 290.2 |
+| Apache Pig | 410.4 | 378.6 | 480.2 |
+| Apache Hive | 323.3 | 412.5 | 413.6 |
 
-These are single runs on one Windows 11 machine with the backends installed natively; they illustrate the tool and are not a
-statistical benchmark. Times in Docker will differ. The 106-line fixture (`Engine/tests/fixtures/edge_cases.log`, 10 malformed lines,
-batch size 10) also passes on all four backends.
-
+The evidence behind these numbers is in [results/experiments.csv](results/experiments.csv): run ids (as stored in the MySQL
+`pipeline_runs` table), batch size, batch statistics, runtime, the six stage times and the reference-check result of each run.
+These are single runs on one Windows 11 machine (Hadoop and Hive in WSL2, Pig in Docker); they are not a statistical benchmark and
+differ from run to run (an earlier run of MongoDB at B = 50,000 took 335.7 s). Times in Docker will differ. The 106-line fixture
+(`Engine/tests/fixtures/edge_cases.log`, 10 malformed lines, batch size 10) also passes on all four backends.
 ## Repository layout
 
 | Path | Contents |
@@ -183,7 +187,7 @@ batch size 10) also passes on all four backends.
 | `.github/workflows/ci.yml` | Unit tests, front-end build and compose validation. |
 
 The Hive, MapReduce and Pig backends and the MongoDB prototype were developed as four separate projects by the team members and were
-integrated here. The Java, Pig Latin and HiveQL sources are unchanged; only the Python runner of each backend was adapted, and every
+integrated here (see [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for who built what). The Java, Pig Latin and HiveQL sources are unchanged; only the Python runner of each backend was adapted, and every
 adaptation is marked with an `INTEGRATION` comment in the code:
 
 | Backend runner | Adaptation |

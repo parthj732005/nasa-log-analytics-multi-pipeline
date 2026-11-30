@@ -122,6 +122,10 @@ export function ResultsView({ runId, tabs = ["q1", "q2", "q3", "metrics", "logs"
         run.status !== "success" ? <div className="notice bad">This run {run.status}; no result rows were stored.</div> :
         !data[tab] ? <div className="empty">Loading results from MySQL...</div> : (
           <div className="grid" style={{ gap: 18 }}>
+            <div className="notice">
+              <strong>{titles[tab]}.</strong> {QUERY_TABS.find((t) => t.id === tab).desc} Showing all {data[tab].length.toLocaleString()} result rows
+              of run #{runId} ({BACKEND_LABEL[run.pipeline_name]}), read from MySQL.
+            </div>
             <div className="card card-pad">
               <h2>{titles[tab]} <span className="muted" style={{ fontWeight: 400 }}>- chart</span></h2>
               {tab === "q1" && <Q1Chart rows={data.q1} />}
@@ -130,7 +134,7 @@ export function ResultsView({ runId, tabs = ["q1", "q2", "q3", "metrics", "logs"
             </div>
             <div className="card card-pad">
               <h2>{titles[tab]} <span className="muted" style={{ fontWeight: 400 }}>- table (from MySQL)</span></h2>
-              <DataTable columns={COLUMNS[tab]} rows={data[tab]} filename={`run${runId}_${tab}.csv`} pageSize={tab === "q2" ? 25 : 10} />
+              <DataTable key={tab} columns={COLUMNS[tab]} rows={data[tab]} filename={`run${runId}_${tab}.csv`} pageSize={tab === "q2" ? 25 : 10} />
             </div>
           </div>
         )

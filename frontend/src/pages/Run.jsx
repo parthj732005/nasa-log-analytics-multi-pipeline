@@ -119,7 +119,7 @@ export default function Run({ params }) {
     refresh();
     // After a page reload, re-attach to the run that is active (or replay the latest one).
     api.live().then((s) => {
-      if (s.event_count > 0) {
+      if (s.active && s.event_count > 0) {          // a run is in progress: replay its log and follow it live
         connect(s.started ? s.started * 1000 : Date.now(), s.pipeline);
         if (s.pipeline) setSelected(s.pipeline);
       } else {

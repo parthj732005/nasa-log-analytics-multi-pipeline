@@ -4,9 +4,12 @@ import { downloadText, toCsv } from "./api.js";
 export const BACKEND_COLOR = { mongodb: "#10b981", mapreduce: "#6366f1", pig: "#ec4899", hive: "#f59e0b" };
 export const BACKEND_LABEL = { mongodb: "MongoDB", mapreduce: "Hadoop MapReduce", pig: "Apache Pig", hive: "Apache Hive" };
 export const QUERY_TABS = [
-  { id: "q1", title: "Daily Traffic Summary" },
-  { id: "q2", title: "Top Requested Resources" },
-  { id: "q3", title: "Hourly Error Analysis" },
+  { id: "q1", title: "Q1: Daily Traffic Summary",
+    desc: "For each log date and status code: the number of requests and the total bytes transferred." },
+  { id: "q2", title: "Q2: Top Requested Resources",
+    desc: "The 20 most requested resource paths (ties by path A to Z): request count, total bytes and number of distinct hosts." },
+  { id: "q3", title: "Q3: Hourly Error Analysis",
+    desc: "For each log date and hour: requests with status 400 to 599, total requests, error rate (errors / total) and distinct hosts that caused errors." },
 ];
 
 export function BackendIcon({ name }) {

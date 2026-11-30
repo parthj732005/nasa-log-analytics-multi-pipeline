@@ -1,0 +1,17 @@
+experiment,run_id,pipeline,dataset,batch_size,total_records,malformed_records,total_batches,avg_batch_size,runtime_seconds,load_s,parse_s,q1_s,q2_s,q3_s,result_load_s,status,reference_check,acceptance_values,started_at
+Experiment 1,88,mongodb,full (Jul95+Aug95),50000,3461613,1,70,49451.6,423.198,61.02,203.729,3.541,116.04,38.393,0.471,success,PASS,all match,2026-11-30 17:03:46
+Experiment 1,89,mapreduce,full (Jul95+Aug95),50000,3461613,1,70,49451.6,329.115,50.47,75.994,52.098,96.045,54.33,0.173,success,PASS,all match,2026-11-30 17:10:52
+Experiment 1,90,pig,full (Jul95+Aug95),50000,3461613,1,70,49451.6,378.649,10.011,211.5,34.383,73.414,49.241,0.099,success,PASS,all match,2026-11-30 17:16:41
+Experiment 1,91,hive,full (Jul95+Aug95),50000,3461613,1,70,49451.6,412.48,178.312,204.519,2.76,23.87,2.818,0.198,success,PASS,all match,2026-11-30 17:23:04
+Experiment 2,92,mongodb,full (Jul95+Aug95),10000,3461613,1,347,9975.8,309.855,36.182,156.532,4.11,85.916,26.993,0.121,success,PASS,all match,2026-11-30 17:34:29
+Experiment 2,93,mapreduce,full (Jul95+Aug95),10000,3461613,1,347,9975.8,256.821,35.997,55.101,49.204,69.902,46.482,0.135,success,PASS,all match,2026-11-30 17:39:41
+Experiment 2,94,pig,full (Jul95+Aug95),10000,3461613,1,347,9975.8,410.445,4.949,274.918,26.89,67.936,35.625,0.125,success,PASS,all match,2026-11-30 17:44:11
+Experiment 2,95,hive,full (Jul95+Aug95),10000,3461613,1,347,9975.8,323.296,101.505,186.509,2.755,28.033,4.155,0.332,success,PASS,all match,2026-11-30 17:51:06
+Experiment 3,96,mongodb,full (Jul95+Aug95),250000,3461613,1,14,247258.1,345.591,62.23,161.074,5.269,90.158,26.663,0.193,success,PASS,all match,2026-11-30 18:11:46
+Experiment 3,97,mapreduce,full (Jul95+Aug95),250000,3461613,1,14,247258.1,290.223,43.416,68.315,49.794,77.69,50.844,0.161,success,PASS,all match,2026-11-30 18:17:33
+Experiment 3,98,pig,full (Jul95+Aug95),250000,3461613,1,14,247258.1,480.225,4.904,285.596,41.541,91.267,56.029,0.885,success,PASS,all match,2026-11-30 18:22:39
+Experiment 3,99,hive,full (Jul95+Aug95),250000,3461613,1,14,247258.1,413.566,161.386,206.115,3.246,38.197,4.356,0.264,success,PASS,all match,2026-11-30 18:30:43
+Fixture B=10,28,pig,fixture (106 lines),10,106,10,11,9.6,31.514,0.013,7.73,6.261,8.952,8.488,0.069,success,PASS,n/a,2026-11-30 11:23:31
+Fixture B=10,32,mapreduce,fixture (106 lines),10,106,10,11,9.6,183.803,32.544,33.242,29.021,58.362,30.487,0.145,success,PASS,n/a,2026-11-30 11:54:27
+Fixture B=10,64,hive,fixture (106 lines),10,106,10,11,9.6,16.728,3.929,4.488,2.821,2.756,2.668,0.064,success,PASS,n/a,2026-11-30 12:58:29
+Fixture B=10,65,mongodb,fixture (106 lines),10,106,10,11,9.6,0.124,0.028,0.019,0.002,0.002,0.003,0.068,success,PASS,n/a,2026-11-30 13:19:00

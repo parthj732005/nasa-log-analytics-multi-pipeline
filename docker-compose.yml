@@ -34,6 +34,8 @@ services:
     restart: unless-stopped
     volumes:
       - mongo_data:/data/db
+    ports:
+      - "127.0.0.1:${MONGO_HOST_PORT:-27017}:27017"      # needed when the app runs on the host (hybrid setup)
     healthcheck:
       test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping: 1}).ok' | grep -q 1"]
       interval: 5s

@@ -15,7 +15,7 @@ __pycache__/
 
 # web UI build output and dependencies
 node_modules/
-UI/frontend/dist/
+frontend/dist/
 
 # the untouched original submissions (local reference copies; they contain local settings and large files)
 DoNotChange/
