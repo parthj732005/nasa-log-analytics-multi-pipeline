@@ -1,0 +1,397 @@
+﻿
+##### mapreduce  B=10000  repetition 1/3
+039 completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0040
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 50%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0040 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0041
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0041 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0042
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0042 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=2, runtime=160.8s, records=3461613, malformed=1, batches=347, avg batch size=9975.8
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 2
+
+Run 2 (mapreduce, batch size 10000) vs reference oracle on 2 file(s)...
+records 3461613 | malformed 1 | batches 347 | Q1 295 rows | Q2 20 rows | Q3 1369 rows
+PASS - totals, per-batch counts, Q1, Q2 and Q3 are identical to the reference.
+
+
+##### mapreduce  B=10000  repetition 2/3
+oop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0045 completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0046
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0046 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0047
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0047 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0048
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0048 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=3, runtime=163.3s, records=3461613, malformed=1, batches=347, avg batch size=9975.8
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 3
+
+
+##### mapreduce  B=10000  repetition 3/3
+051 completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0052
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 50%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0052 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0053
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0053 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0054
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0054 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=4, runtime=159.0s, records=3461613, malformed=1, batches=347, avg batch size=9975.8
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 4
+
+
+##### mapreduce  B=50000  repetition 1/3
+057 completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0058
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 50%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0058 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0059
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0059 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0060
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0060 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=5, runtime=158.1s, records=3461613, malformed=1, batches=70, avg batch size=49451.6
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 5
+
+Run 5 (mapreduce, batch size 50000) vs reference oracle on 2 file(s)...
+records 3461613 | malformed 1 | batches 70 | Q1 295 rows | Q2 20 rows | Q3 1369 rows
+PASS - totals, per-batch counts, Q1, Q2 and Q3 are identical to the reference.
+
+
+##### mapreduce  B=50000  repetition 2/3
+063 completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0064
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 50%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0064 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0065
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0065 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0066
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0066 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=6, runtime=158.6s, records=3461613, malformed=1, batches=70, avg batch size=49451.6
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 6
+
+
+##### mapreduce  B=50000  repetition 3/3
+doop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0069 completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0070
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0070 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0071
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0071 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0072
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0072 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=7, runtime=159.4s, records=3461613, malformed=1, batches=70, avg batch size=49451.6
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 7
+
+
+##### mapreduce  B=100000  repetition 1/3
+adoop] mapreduce.Job: Job job_1795862977637_0075 completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0076
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 50%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0076 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0077
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0077 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0078
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0078 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=8, runtime=159.5s, records=3461613, malformed=1, batches=35, avg batch size=98903.2
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 8
+
+Run 8 (mapreduce, batch size 100000) vs reference oracle on 2 file(s)...
+records 3461613 | malformed 1 | batches 35 | Q1 295 rows | Q2 20 rows | Q3 1369 rows
+PASS - totals, per-batch counts, Q1, Q2 and Q3 are identical to the reference.
+
+
+##### mapreduce  B=100000  repetition 2/3
+[hadoop] mapreduce.Job: Job job_1795862977637_0081 completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0082
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0082 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0083
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0083 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0084
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0084 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=9, runtime=158.2s, records=3461613, malformed=1, batches=35, avg batch size=98903.2
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 9
+
+
+##### mapreduce  B=100000  repetition 3/3
+7 completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0088
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 50%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0088 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0089
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0089 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0090
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0090 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=10, runtime=159.1s, records=3461613, malformed=1, batches=35, avg batch size=98903.2
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 10
+
+
+##### mapreduce  B=3461613  repetition 1/3
+ completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0094
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 50%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0094 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0095
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0095 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0096
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0096 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=11, runtime=156.9s, records=3461613, malformed=1, batches=1, avg batch size=3461613.0
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 11
+
+Run 11 (mapreduce, batch size 3461613) vs reference oracle on 2 file(s)...
+records 3461613 | malformed 1 | batches 1 | Q1 295 rows | Q2 20 rows | Q3 1369 rows
+PASS - totals, per-batch counts, Q1, Q2 and Q3 are identical to the reference.
+
+
+##### mapreduce  B=3461613  repetition 2/3
+ completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0100
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 50%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0100 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0101
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0101 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0102
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0102 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=12, runtime=153.8s, records=3461613, malformed=1, batches=1, avg batch size=3461613.0
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 12
+
+
+##### mapreduce  B=3461613  repetition 3/3
+ mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0105 completed successfully
+[INFO] Running q2_top_resources ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0106
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 50%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0106 completed successfully
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0107
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 50% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0107 completed successfully
+[INFO] Running q3_hourly_errors ...
+  [hadoop] mapreduce.Job: Running job: job_1795862977637_0108
+  [hadoop] mapreduce.Job:  map 0% reduce 0%
+  [hadoop] mapreduce.Job:  map 25% reduce 0%
+  [hadoop] mapreduce.Job:  map 75% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 0%
+  [hadoop] mapreduce.Job:  map 100% reduce 100%
+  [hadoop] mapreduce.Job: Job job_1795862977637_0108 completed successfully
+[INFO] Loading results to MySQL...
+[INFO] Done. run_id=13, runtime=152.2s, records=3461613, malformed=1, batches=1, avg batch size=3461613.0
+[INFO] Show the report with:  python reporting/cli_report.py --run-id 13
+
+
+Wrote C:\Users\Devam\Desktop\nosql_proj\MapReduce\MapReduce\results\experiment-mapreduce.csv and C:\Users\Devam\Desktop\nosql_proj\MapReduce\MapReduce\results\experiment-mapreduce.md

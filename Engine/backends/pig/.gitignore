@@ -1,0 +1,14 @@
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+/build/
+/dist/
+/.pig-dist/
+/data/
+*.gz
+*.jar
+*.class
+*.log

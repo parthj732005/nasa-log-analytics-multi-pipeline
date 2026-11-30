@@ -1,0 +1,118 @@
+# NASA Web Server Log Analytics - Docker setup
+#
+#   docker compose up -d --build                  MySQL + MongoDB + app (web UI, CLI, Pig built in)   -> http://localhost:8000
+#   docker compose --profile mapreduce up -d      adds the Hadoop service (HDFS + YARN) for the MapReduce backend
+#   docker compose --profile hive up -d           adds HiveServer2 for the Hive backend
+#   docker compose --profile all up -d --build    all four backends
+#
+# Settings come from a ".env" file next to this one (copy .env.example); every value has a default so the stack
+# also starts without it. Change the passwords for anything that is not a local test.
+name: nasa-log-analytics
+
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-change-me}
+      MYSQL_DATABASE: nasa_etl
+      MYSQL_USER: etl
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "127.0.0.1:${MYSQL_HOST_PORT:-3307}:3306"        # optional: inspect the results with any MySQL client
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  mongodb:
+    image: mongo:8
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping: 1}).ok' | grep -q 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 10s
+
+  app:
+    build:
+      context: .
+      target: app
+    image: nasa-log-analytics-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_USER: etl
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      MYSQL_DB: nasa_etl
+      MONGO_URI: mongodb://mongodb:27017
+      MONGO_DB: nasa_etl
+      HIVE_HOST: hive
+      HIVE_PORT: "10000"
+      HIVE_STAGE_DIR: /hive_stage
+      HIVE_SERVER_STAGE_DIR: /hive_stage
+      NASA_DATA_DIR: /data
+    volumes:
+      - nasa_data:/data              # the NASA log files (docker compose run --rm app download-data)
+      - hive_stage:/hive_stage       # raw input shared with HiveServer2
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+
+  hadoop:
+    profiles: ["mapreduce", "all"]
+    build:
+      context: .
+      target: hadoop
+    image: nasa-log-analytics-hadoop
+    hostname: hadoop
+    restart: unless-stopped
+    environment:
+      HADOOP_CONF_DIR: /hadoop-conf
+      MR_YARN_MEMORY_MB: ${MR_YARN_MEMORY_MB:-4096}
+    volumes:
+      - hadoop_data:/hadoop-data
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfs -test -d / && yarn node -list -states RUNNING 2>/dev/null | grep -q 'Total Nodes:[1-9]'"]
+      interval: 10s
+      timeout: 30s
+      retries: 30
+      start_period: 90s
+
+  hive:
+    profiles: ["hive", "all"]
+    build:
+      context: .
+      target: hive
+    image: nasa-log-analytics-hive
+    hostname: hive
+    restart: unless-stopped
+    volumes:
+      - hive_state:/hive-state
+      - hive_stage:/hive_stage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/10000'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+volumes:
+  mysql_data:
+  mongo_data:
+  nasa_data:
+  hive_stage:
+  hive_state:
+  hadoop_data:

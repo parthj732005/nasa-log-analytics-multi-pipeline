@@ -1,0 +1,16 @@
+# Keep the build context small and free of secrets / local state
+.git
+.github
+.env
+**/.env
+DoNotChange
+*.zip
+*.pdf
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/.venv
+**/*.gz
+**/.hive_stage
+**/.pig-dist

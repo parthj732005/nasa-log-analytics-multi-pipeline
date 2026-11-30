@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!-- Same job settings as the cluster side (docker/hadoop/entrypoint.sh); /opt/hadoop is the same path in both images. -->
+<configuration>
+  <property><name>mapreduce.framework.name</name><value>yarn</value></property>
+  <property><name>mapreduce.application.classpath</name><value>$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/*:$HADOOP_MAPRED_HOME/share/hadoop/mapreduce/lib/*</value></property>
+  <property><name>yarn.app.mapreduce.am.env</name><value>HADOOP_MAPRED_HOME=/opt/hadoop</value></property>
+  <property><name>mapreduce.map.env</name><value>HADOOP_MAPRED_HOME=/opt/hadoop</value></property>
+  <property><name>mapreduce.reduce.env</name><value>HADOOP_MAPRED_HOME=/opt/hadoop</value></property>
+  <property><name>yarn.app.mapreduce.am.resource.mb</name><value>1024</value></property>
+  <property><name>yarn.app.mapreduce.am.command-opts</name><value>-Xmx768m</value></property>
+  <property><name>mapreduce.map.memory.mb</name><value>1024</value></property>
+  <property><name>mapreduce.map.java.opts</name><value>-Xmx800m</value></property>
+  <property><name>mapreduce.reduce.memory.mb</name><value>1024</value></property>
+  <property><name>mapreduce.reduce.java.opts</name><value>-Xmx800m</value></property>
+  <property><name>mapreduce.task.io.sort.mb</name><value>256</value></property>
+  <property><name>mapreduce.client.progressmonitor.pollinterval</name><value>200</value></property>
+  <property><name>mapreduce.client.completion.pollinterval</name><value>200</value></property>
+</configuration>

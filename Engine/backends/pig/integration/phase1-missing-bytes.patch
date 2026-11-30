@@ -1,0 +1,86 @@
+diff --git a/pipelines/mongodb/runner.py b/pipelines/mongodb/runner.py
+index 4346f62..eba38d1 100644
+--- a/pipelines/mongodb/runner.py
++++ b/pipelines/mongodb/runner.py
+@@ -58,7 +58,7 @@ def parse_stages():
+             "protocol": _req_token(2),
+             "status_code": _only_if_valid({"$toInt": _cap(9)}),
+             "bytes": _only_if_valid({"$cond": [
+-                {"$regexMatch": {"input": _cap(10), "regex": r"^\d+$"}},
++                {"$regexMatch": {"input": {"$ifNull": [_cap(10), ""]}, "regex": r"^\d+$"}},
+                 {"$toLong": _cap(10)}, 0]}),
+         }},
+         {"$out": "parsed"},
+diff --git a/scripts/profile_dataset.py b/scripts/profile_dataset.py
+index 31f3a46..27ea2b7 100644
+--- a/scripts/profile_dataset.py
++++ b/scripts/profile_dataset.py
+@@ -13,22 +13,18 @@ import collections
+ import gzip
+ import re
+ import sys
++from pathlib import Path
+ 
+-# Final record pattern (see Section "Common Processing Specification").
+-RECORD = re.compile(
+-    r'^(\S+)\s+\S+\s+\S+\s+\['
+-    r'(0[1-9]|[12]\d|3[01])/([A-Za-z]{3})/(\d{4}):'
+-    r'([01]\d|2[0-3]):([0-5]\d):([0-5]\d)\s+([+-]\d{4})\]'
+-    r'\s+"(.*)"\s+(\d{3})\s+(\S+)\s*$',
+-    re.ASCII,
+-)
++sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
++from orchestrator.spec import LOG_RE, MONTHS, REQUEST_RE  # noqa: E402
++
++RECORD = re.compile(LOG_RE, re.ASCII)
+ # First-pass pattern that requires METHOD PATH [PROTOCOL] (the rejected design).
+ STRICT = re.compile(
+     r'^(\S+)\s+-\s+-\s+\[(\d{2})/(\w{3})/(\d{4}):(\d{2}):(\d{2}):(\d{2})\s+([^\]]+)\]'
+     r'\s+"(\S+)\s+(\S+)(?:\s+(\S+))?"\s+(\d{3})\s+(\S+)$'
+ )
+-REQUEST = re.compile(r'^\s*(\S*)\s*(\S*)\s*(\S*)')
+-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
++REQUEST = re.compile(REQUEST_RE, re.ASCII)
+ 
+ 
+ def main(paths):
+diff --git a/spec/patterns.txt b/spec/patterns.txt
+index 495ff1c..e6ad29b 100644
+--- a/spec/patterns.txt
++++ b/spec/patterns.txt
+@@ -1,5 +1,5 @@
+ # Single source of truth for parsing (implementation_plan.md section 4).
+ # Format: NAME=value (value is everything after the first '=').
+ # Rendered per engine by the orchestrator - never retype these by hand.
+-LOG_RE=^(\S+)\s+\S+\s+\S+\s+\[(0[1-9]|[12]\d|3[01])/([A-Za-z]{3})/(\d{4}):([01]\d|2[0-3]):([0-5]\d):([0-5]\d)\s+([+-]\d{4})\]\s+"(.*)"\s+(\d{3})\s+(\S+)\s*$
++LOG_RE=^(\S+)\s+\S+\s+\S+\s+\[(0[1-9]|[12]\d|3[01])/([A-Za-z]{3})/(\d{4}):([01]\d|2[0-3]):([0-5]\d):([0-5]\d)\s+([+-]\d{4})\]\s+"(.*)"\s+(\d{3})(?:\s+(\S+))?\s*$
+ REQUEST_RE=^\s*(\S*)\s*(\S*)\s*(\S*)
+diff --git a/tests/reference_oracle.py b/tests/reference_oracle.py
+index 2a8c3f2..00d6606 100644
+--- a/tests/reference_oracle.py
++++ b/tests/reference_oracle.py
+@@ -43,7 +43,7 @@ def parse_line(line):
+         "resource_path": tokens[1],
+         "protocol_version": tokens[2],
+         "status_code": int(m.group(10)),
+-        "bytes_transferred": int(raw_bytes) if (raw_bytes.isascii() and raw_bytes.isdigit()) else 0,
++        "bytes_transferred": int(raw_bytes) if raw_bytes and raw_bytes.isascii() and raw_bytes.isdigit() else 0,
+     }
+ 
+ 
+diff --git a/tests/test_parser.py b/tests/test_parser.py
+index abfa8f1..7f53acb 100644
+--- a/tests/test_parser.py
++++ b/tests/test_parser.py
+@@ -25,6 +25,11 @@ class ParserSpec(unittest.TestCase):
+     def test_dash_bytes_become_zero(self):
+         self.assertEqual(parse_line(BASE % ("h", '"GET /a HTTP/1.0" 304 -'))["bytes_transferred"], 0)
+ 
++    def test_missing_bytes_become_zero(self):
++        for suffix in ("", "  \t"):
++            r = parse_line(BASE % ("h", '"GET /a HTTP/1.0" 304' + suffix))
++            self.assertEqual((r["status_code"], r["bytes_transferred"]), (304, 0))
++
+     def test_non_numeric_bytes_become_zero(self):
+         self.assertEqual(parse_line(BASE % ("h", '"GET /a HTTP/1.0" 200 abc'))["bytes_transferred"], 0)
+ 

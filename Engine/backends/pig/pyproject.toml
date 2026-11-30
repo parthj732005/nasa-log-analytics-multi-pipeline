@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nasa-pig"
+version = "0.1.0"
+description = "Apache Pig backend for the shared NASA HTTP log ETL project"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["nasa_pig"]
+
+[tool.setuptools.package-data]
+nasa_pig = ["Dockerfile", ".dockerignore", "java/*.java", "scripts/*.pig"]

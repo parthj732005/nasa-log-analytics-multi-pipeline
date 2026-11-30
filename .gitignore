@@ -1,0 +1,28 @@
+# secrets and local settings
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# raw dataset stays out of Git (download from the Internet Traffic Archive)
+*.gz
+
+# backend scratch folders
+.hive_stage/
+.pig-dist/
+
+# web UI build output and dependencies
+node_modules/
+UI/frontend/dist/
+
+# the untouched original submissions (local reference copies; they contain local settings and large files)
+DoNotChange/
+*.zip
+
+# editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

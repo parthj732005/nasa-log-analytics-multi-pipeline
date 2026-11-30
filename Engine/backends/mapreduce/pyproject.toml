@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nasa-mapreduce"
+version = "0.1.0"
+description = "Java MapReduce backend (Hadoop HDFS + YARN) for the NASA log ETL tool"
+requires-python = ">=3.10"
+dependencies = []   # the runner only uses the standard library and the shared project
+
+[tool.setuptools]
+packages = ["nasa_mapreduce"]
+
+[tool.setuptools.package-data]
+nasa_mapreduce = ["java/nasa/mr/*.java"]

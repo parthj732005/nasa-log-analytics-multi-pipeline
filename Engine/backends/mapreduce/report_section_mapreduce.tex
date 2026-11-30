@@ -1,0 +1,38 @@
+% MapReduce pipeline: section for the Phase 2 IEEE compact report.
+% Paste into the report body. Needs \usepackage{booktabs}. Numbers come from the runs in results/.
+
+\subsection{MapReduce Pipeline}
+
+\textbf{Implementation.} The MapReduce backend is hand-written Java MapReduce (Hadoop 3.4.3, JDK~8) on a single-node pseudo-distributed cluster: HDFS (NameNode and DataNode) and YARN (ResourceManager and NodeManager) in Ubuntu 24.04 on WSL2. The shared Python orchestrator is unchanged. A \texttt{MapReduceRunner} registered in its factory stages the original \texttt{.gz} files in HDFS, submits one \texttt{Driver} sub-command per ETL stage, and reads the small text results back. Line numbering, batching, parsing, cleaning and all aggregation run inside MapReduce tasks.
+
+\textbf{Job graph.} Six jobs run per execution:
+\begin{enumerate}
+  \item \emph{ingest} (map-only): a non-splittable input format gives one mapper per file, which numbers every raw line, malformed lines included; per-file line counts are returned as Hadoop counters.
+  \item \emph{parse+batch}: the mapper computes the global ordinal $n = \mathit{offset}(\mathit{file}) + \mathit{line}$ and $\mathit{batch\_id} = \lceil n/B \rceil$, then parses with the shared regex. Valid records go to a SequenceFile of a custom \texttt{LogRecord} Writable and malformed lines to a side output (\texttt{MultipleOutputs}); the shuffle on \textit{batch\_id}, with a combiner, yields the per-batch counts.
+  \item \emph{q1}: key (\textit{date}, \textit{status}), combiner, one reducer.
+  \item \emph{q2 [1/2]}: composite key (\textit{path}, \textit{host}) with a custom partitioner and grouping comparator on \textit{path} (secondary sort); the reducer counts distinct hosts by detecting host changes in sorted order, in constant memory.
+  \item \emph{q2 [2/2]}: top-$N$ pattern; each mapper keeps a local top~20 in a \texttt{TreeSet} and one reducer merges them (count DESC, path ASC).
+  \item \emph{q3}: composite key (\textit{date}, \textit{hour}, \textit{host}), grouped on (\textit{date}, \textit{hour}), giving totals, errors, error rate and distinct error hosts in one pass.
+\end{enumerate}
+
+\textbf{Keeping the semantics identical.} The regex is read at run time from the shared \texttt{spec/patterns.txt}. Three Java details mattered: the record delimiter is forced to LF (Hadoop otherwise also splits on a lone CR); lines are decoded as ISO-8859-1 from raw bytes rather than as UTF-8; and the pattern is compiled with \texttt{UNIX\_LINES}, without which Java's \texttt{.} and \texttt{\$} stop at the Latin-1 byte 0x85 (NEL) and reject lines that Python accepts. Status and hour are zero-padded so byte order equals numeric order, and Q1 and Q3 leave their single reducer already sorted.
+
+\textbf{Verification.} A live check compares every batch and every result row with the shared reference oracle on crafted edge cases ($B=4$: batches crossing file boundaries, an empty file, CRLF, a lone CR, NEL, a missing final LF, all bytes and request-token variants, a 25-way tie at the top-20 cutoff), on the shared 106-line fixture ($B=10$), and on the full logs. Runs through \texttt{main.py} were also checked with \texttt{compare\_results.py}. Every run matched the reference exactly: 106 records, 10 malformed lines and 11 batches for the fixture ($B=10$), and 3{,}461{,}613 records, 1 malformed line and 295/20/1{,}369 rows for Q1/Q2/Q3 on the full logs at every batch size (Table~\ref{tab:mr-runtime}).
+
+\begin{table}[t]
+\centering
+\caption{MapReduce runtime on the full logs (seconds, median of 3 runs; first input read to MySQL commit)}
+\label{tab:mr-runtime}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$B$ & Batches & Total & Load & Parse & Q1 & Q2 & Q3 \\
+\midrule
+10{,}000 & 347 & 160.8 & 20.9 & 33.3 & 27.9 & 50.0 & 28.8 \\
+50{,}000 & 70 & 158.6 & 20.9 & 33.5 & 26.8 & 49.2 & 28.8 \\
+100{,}000 & 35 & 159.1 & 20.8 & 33.1 & 26.8 & 49.1 & 28.0 \\
+3{,}461{,}613 & 1 & 153.8 & 20.1 & 32.0 & 26.7 & 47.3 & 27.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\textbf{Observations.} Batch size barely matters (153.8--160.8\,s), because batching is logical: records only receive a batch id and the queries run once over all records. Fixed per-job cost dominates: six YARN jobs each launch containers and JVMs, so the 106-line fixture alone takes 118.5\,s, about three quarters of the full-data time; Q2 is slowest because it chains two jobs. MapReduce was the hardest backend to write: about 790 lines of Java (custom Writables, an input format, a partitioner, raw grouping comparators, a top-$N$ job) do what about 55 lines of HiveQL do, and a distinct count or a global top-$N$, one keyword in SQL, needs an explicit secondary-sort or two-job design. In exchange it gives full control over parsing, encoding and memory and scales linearly, which suits large, stable, repeated batch workloads better than exploratory analysis of semi-structured logs.

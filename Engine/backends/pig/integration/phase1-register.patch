@@ -1,0 +1,56 @@
+diff --git a/main.py b/main.py
+index e15f76f..903e05c 100644
+--- a/main.py
++++ b/main.py
+@@ -10,14 +10,14 @@ from pathlib import Path
+ 
+ from orchestrator.config import load_config, official_files
+ from orchestrator.db_loader import ResultStore, now
+-from orchestrator.runner import PIPELINES, QUERY_NAMES, PipelineFactory
++from orchestrator.runner import IMPLEMENTED_PIPELINES, PIPELINES, QUERY_NAMES, PipelineFactory
+ from orchestrator.timer import RunTimer
+ 
+ 
+ def choose_pipeline():
+     print("Select exactly one execution pipeline:")
+     for i, name in enumerate(PIPELINES, start=1):
+-        note = "" if name == "mongodb" else "  (Phase 2)"
++        note = "" if name in IMPLEMENTED_PIPELINES else "  (Phase 2)"
+         print("  %d) %s%s" % (i, name, note))
+     while True:
+         answer = input("Enter 1-%d: " % len(PIPELINES)).strip()
+@@ -54,8 +54,8 @@ def main(argv=None):
+         store.ensure_schema()      # not timed
+         runner.prepare()           # not timed (connect, reset working collections)
+     except Exception as exc:
+-        sys.exit("[ERROR] setup failed - are MongoDB and MySQL running, and are the settings in .env correct?\n"
+-                 "        %s" % exc)
++        runner.close()
++        sys.exit("[ERROR] Could not set up MySQL or the %s pipeline: %s" % (pipeline, exc))
+ 
+     timer = RunTimer()
+     started_at = now()
+diff --git a/orchestrator/runner.py b/orchestrator/runner.py
+index 4212e08..9a01080 100644
+--- a/orchestrator/runner.py
++++ b/orchestrator/runner.py
+@@ -2,6 +2,7 @@
+ from abc import ABC, abstractmethod
+ 
+ PIPELINES = ("mongodb", "mapreduce", "pig", "hive")
++IMPLEMENTED_PIPELINES = ("mongodb", "pig")
+ QUERY_NAMES = ("q1_daily_traffic", "q2_top_resources", "q3_hourly_errors")
+ 
+ 
+@@ -41,7 +42,9 @@ class PipelineFactory:
+         if name == "mongodb":
+             from pipelines.mongodb.runner import MongoRunner
+             return MongoRunner(cfg, batch_size)
++        if name == "pig":
++            from nasa_pig.runner import PigRunner
++            return PigRunner(cfg, batch_size)
+         if name in PIPELINES:
+-            raise NotImplementedError(
+-                "pipeline '%s' is planned for Phase 2 (only 'mongodb' is implemented)" % name)
++            raise NotImplementedError("pipeline '%s' is planned for Phase 2" % name)
+         raise ValueError("unknown pipeline '%s'" % name)

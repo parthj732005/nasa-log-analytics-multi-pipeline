@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!java/
+!java/*.java
+!scripts/
+!scripts/*.pig

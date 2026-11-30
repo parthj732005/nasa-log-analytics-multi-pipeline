@@ -1,0 +1,49 @@
+--- a/main.py
++++ b/main.py
+@@ -17,7 +17,7 @@
+ def choose_pipeline():
+     print("Select exactly one execution pipeline:")
+     for i, name in enumerate(PIPELINES, start=1):
+-        note = "" if name == "mongodb" else "  (Phase 2)"
++        note = "" if name in ("mongodb", "mapreduce") else "  (Phase 2)"
+         print("  %d) %s%s" % (i, name, note))
+     while True:
+         answer = input("Enter 1-%d: " % len(PIPELINES)).strip()
+@@ -54,7 +54,8 @@
+         store.ensure_schema()      # not timed
+         runner.prepare()           # not timed (connect, reset working collections)
+     except Exception as exc:
+-        sys.exit("[ERROR] setup failed - are MongoDB and MySQL running, and are the settings in .env correct?\n"
++        sys.exit("[ERROR] setup failed - are the selected backend (MongoDB / Hadoop) and MySQL running,"
++                 " and are the settings in .env correct?\n"
+                  "        %s" % exc)
+ 
+     timer = RunTimer()
+--- a/orchestrator/runner.py
++++ b/orchestrator/runner.py
+@@ -41,6 +41,13 @@
+         if name == "mongodb":
+             from pipelines.mongodb.runner import MongoRunner
+             return MongoRunner(cfg, batch_size)
++        if name == "mapreduce":
++            try:
++                from nasa_mapreduce.runner import MapReduceRunner
++            except ModuleNotFoundError as exc:
++                raise NotImplementedError(
++                    "MapReduce backend not installed: python -m pip install -e ../MapReduce/MapReduce") from exc
++            return MapReduceRunner(cfg, batch_size)
+         if name in PIPELINES:
+             raise NotImplementedError(
+                 "pipeline '%s' is planned for Phase 2 (only 'mongodb' is implemented)" % name)
+--- a/.env.example
++++ b/.env.example
+@@ -6,3 +6,9 @@
+ MYSQL_USER=etl
+ MYSQL_PASSWORD=change-me
+ MYSQL_DB=nasa_etl
++# MapReduce backend (optional; defaults shown). On Windows every Hadoop command runs in this WSL distribution.
++# MR_WSL_DISTRO=Ubuntu-nosql
++# MR_ENV_SCRIPT=~/.local/state/nasa-mapreduce/env.sh
++# MR_HDFS_DIR=/nasa_mapreduce
++# MR_REDUCERS=2
++# MR_KEEP_HDFS=0

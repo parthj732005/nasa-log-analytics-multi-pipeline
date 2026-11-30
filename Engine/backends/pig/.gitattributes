@@ -1,0 +1,4 @@
+*.patch text eol=lf
+Dockerfile text eol=lf
+*.pig text eol=lf
+*.java text eol=lf

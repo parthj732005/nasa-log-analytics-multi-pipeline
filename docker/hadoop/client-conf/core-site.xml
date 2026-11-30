@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<!-- Hadoop client configuration used inside the app container: talks to the "hadoop" compose service. -->
+<configuration>
+  <property><name>fs.defaultFS</name><value>hdfs://hadoop:9000</value></property>
+</configuration>

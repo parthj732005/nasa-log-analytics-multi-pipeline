@@ -1,0 +1,8 @@
+# Python 3.10+ ; tested with Python 3.13
+pymongo==4.20.0
+PyMySQL==1.2.4
+cryptography==50.0.2
+tabulate==0.10.0
+# Hive backend (copied nasa_hive runner)
+PyHive==0.7.0
+thrift==0.22.0
